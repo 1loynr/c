@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fayçal Msegued — CHEZ L'OPTICIEN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-top: #09121a;
+      --bg-mid: #0e1a24;
+      --bg-bot: #060c12;
+      --card-surface: rgba(15, 27, 38, 0.90);
+      --amber-soft: #f58a1f;
+      --amber-deep: #c96408;
+      --frost-ink: #f4f7fa;
+      --muted-ink: #9fb2c2;
+      --btn-surface: #152534;
+      --btn-hover: #1d3246;
+      --border-soft: rgba(245, 138, 31, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--frost-ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(245, 138, 31, 0.18), transparent 38%),
+        radial-gradient(circle at 86% 20%, rgba(46, 118, 168, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 84%, rgba(245, 138, 31, 0.16), transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(28, 76, 115, 0.22), transparent 38%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    }
+
+    .optics-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .optic-item {
+      position: absolute;
+      opacity: 0.22;
+    }
+
+    .optic-1 { top: -16px; left: -24px; width: 195px; transform: rotate(-14deg); }
+    .optic-2 { top: 7%; right: -26px; width: 170px; transform: rotate(18deg); }
+    .optic-3 { bottom: 5%; left: -22px; width: 185px; transform: rotate(12deg); }
+    .optic-4 { bottom: -18px; right: -22px; width: 195px; transform: rotate(-16deg); }
+    .optic-5 { top: 44%; left: 3%; width: 105px; opacity: 0.16; transform: rotate(-8deg); }
+    .optic-6 { top: 32%; right: 4%; width: 105px; opacity: 0.16; transform: rotate(10deg); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 30px 22px 26px;
+      border-radius: 26px;
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(245, 138, 31, 0.22);
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--amber-soft);
+      margin-bottom: 6px;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 3.2px;
+      line-height: 1.15;
+      color: var(--frost-ink);
+      text-indent: 3.2px;
+    }
+
+    .brand-underline {
+      width: 84px;
+      height: 2px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--amber-soft), var(--amber-deep), transparent);
+      border-radius: 999px;
+    }
+
+    .avatar-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffa447, #c96408, #f58a1f);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #08121a;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--frost-ink);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--btn-surface);
+      color: var(--frost-ink);
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .link-card:hover {
+      background: var(--btn-hover);
+      border-color: var(--amber-soft);
+      transform: translateY(-2px);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .link-card i.icon {
+      font-size: 1.3rem;
+      width: 26px;
+      text-align: center;
+    }
+
+    .phone-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .whatsapp i.icon { color: #36b368; }
+    .phone i.icon    { color: #f58a1f; }
+    .email i.icon    { color: #ffa447; }
+    .vcard i.icon    { color: #e07b16; }
+
+    .arrow {
+      color: var(--muted-ink);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+      color: var(--frost-ink);
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      color: var(--frost-ink);
+      background: rgba(245, 138, 31, 0.20);
+      border: 1px solid rgba(245, 138, 31, 0.36);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="optics-layer" aria-hidden="true">
+    <svg class="optic-item optic-1" viewBox="0 0 200 110" fill="none">
+      <rect x="18" y="34" width="64" height="44" rx="14" stroke="#f58a1f" stroke-width="3.2"/>
+      <rect x="118" y="34" width="64" height="44" rx="14" stroke="#f58a1f" stroke-width="3.2"/>
+      <path d="M82 50C93 44 107 44 118 50" stroke="#f58a1f" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="6" y1="48" x2="18" y2="48" stroke="#c96408" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="182" y1="48" x2="194" y2="48" stroke="#c96408" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="optic-item optic-2" viewBox="0 0 160 160" fill="none">
+      <circle cx="80" cy="80" r="48" stroke="#f58a1f" stroke-width="3"/>
+      <circle cx="80" cy="80" r="32" stroke="#c96408" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <line x1="80" y1="22" x2="80" y2="36" stroke="#f58a1f" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="80" y1="124" x2="80" y2="138" stroke="#f58a1f" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="22" y1="80" x2="36" y2="80" stroke="#f58a1f" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="124" y1="80" x2="138" y2="80" stroke="#f58a1f" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="optic-item optic-3" viewBox="0 0 200 110" fill="none">
+      <circle cx="54" cy="56" r="30" stroke="#f58a1f" stroke-width="3.2"/>
+      <circle cx="146" cy="56" r="30" stroke="#f58a1f" stroke-width="3.2"/>
+      <path d="M84 54C95 48 105 48 116 54" stroke="#f58a1f" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="8" y1="52" x2="24" y2="52" stroke="#c96408" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="176" y1="52" x2="192" y2="52" stroke="#c96408" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="optic-item optic-4" viewBox="0 0 180 180" fill="none">
+      <circle cx="90" cy="90" r="54" stroke="#f58a1f" stroke-width="3.2"/>
+      <circle cx="90" cy="90" r="38" stroke="#c96408" stroke-width="1.8" stroke-dasharray="3 5"/>
+      <path d="M62 66C76 54 98 54 114 66" stroke="#ffa447" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="optic-item optic-5" viewBox="0 0 120 70" fill="none">
+      <rect x="10" y="18" width="40" height="28" rx="9" stroke="#f58a1f" stroke-width="2.6"/>
+      <rect x="70" y="18" width="40" height="28" rx="9" stroke="#f58a1f" stroke-width="2.6"/>
+      <path d="M50 28C57 24 63 24 70 28" stroke="#f58a1f" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="optic-item optic-6" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="34" stroke="#f58a1f" stroke-width="2.6"/>
+      <circle cx="60" cy="60" r="18" stroke="#c96408" stroke-width="1.8"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-eyebrow">CHEZ L'OPTICIEN</div>
+      <div class="brand-logo">Fayçal Msegued</div>
+      <div class="brand-underline"></div>
+    </div>
+
+    <div class="avatar-wrapper">
+      <img src="./bnnn.jpg" alt="Fayçal Msegued — CHEZ L'OPTICIEN" class="avatar" />
+    </div>
+
+    <h1>Fayçal Msegued</h1>
+    <p class="subtitle">CHEZ L'OPTICIEN — Un Artisan Du Regard.. À Votre Service</p>
+
+    <div class="links">
+      <a href="https://wa.me/212669761178" target="_blank" rel="noopener noreferrer" class="link-card whatsapp">
+        <div class="link-content">
+          <i class="fab fa-whatsapp icon"></i>
+          <div>
+            <span>Chat on WhatsApp</span>
+            <span class="phone-sub">0669761178</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="tel:0630909037" class="link-card phone" title="Tap to call">
+        <div class="link-content">
+          <i class="fas fa-phone icon"></i>
+          <div>
+            <span>Phone Number</span>
+            <span class="phone-sub">0630909037</span>
+          </div>
+        </div>
+        <span class="badge-pill">Call</span>
+      </a>
+
+      <a href="mailto:chez.opticien@gmail.com" class="link-card email">
+        <div class="link-content">
+          <i class="fas fa-envelope icon"></i>
+          <div>
+            <span>Email</span>
+            <span class="phone-sub">chez.opticien@gmail.com</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="./chez-opticien.vcf" download="chez-opticien.vcf" class="link-card vcard">
+        <div class="link-content">
+          <i class="fas fa-address-card icon"></i>
+          <div>
+            <span>Save Contact</span>
+            <span class="phone-sub">Fayçal Msegued — CHEZ L'OPTICIEN</span>
+          </div>
+        </div>
+        <span class="badge-pill">VCF Card</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
